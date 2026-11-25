@@ -173,6 +173,7 @@
   "greenhousegardener:rancher.skills.desc": "Strength improves butchering damage and attack resistance and Athletics reduces worker cooldowns.",
   "com.minecolonies.coremod.setting.greenhousegardener:feeding": "Feeding:",
   "com.minecolonies.coremod.setting.greenhousegardener:butchering": "Butchering:",
+  "com.greenhousegardener.core.gui.ranch_herds.butchering": "Allow the Rancher to butcher excess animals of this type",
   "com.minecolonies.coremod.setting.greenhousegardener:shearing": "Shearing:",
   "com.minecolonies.coremod.setting.greenhousegardener:milking": "Milking:",
   "entity.horticulturist.noglass.at" : "I cannot convert the climate at field %s because the greenhouse roof is missing above %s.",

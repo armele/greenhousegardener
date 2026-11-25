@@ -226,7 +226,7 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
             Collections.swap(herds, i, worker.getRandom().nextInt(i + 1));
         }
 
-        final IAIState severeOvercapTask = selectSevereOvercapButchering(herds, module);
+        final IAIState severeOvercapTask = selectSevereOvercapButchering(herds, module, herdListModule);
         if (severeOvercapTask != null)
         {
             return foundTask(severeOvercapTask);
@@ -245,6 +245,11 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
             final List<ItemStorage> foods = preferredFood(RanchBreedingFood.discover(animals.getFirst()));
             current_module = module;
 
+            if (type == null)
+            {
+                continue;
+            }
+
             if (worker.getRandom().nextDouble() < PICKUP_CHANCE && !searchForItemsInArea().isEmpty())
             {
                 module.select(type, foods, RanchHerdingModule.Action.GENERAL);
@@ -256,7 +261,8 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
                 module.isCompatible(animal)
                     && !RancherEncounterSafety.isButcheringUnsafe(worker, animal));
             final int herdCapacity = building.getHerdCapacity();
-            final boolean butcheringEnabled = building.getSetting(BuildingRanch.BUTCHERING).getValue();
+            final boolean butcheringEnabled = building.getSetting(BuildingRanch.BUTCHERING).getValue()
+                && herdListModule.isButcheringEnabled(type);
             final boolean overCapacity = animals.size() > herdCapacity;
             if (butcheringEnabled && overCapacity && hasButcherableAdult(butcherable))
             {
@@ -360,11 +366,13 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
      *
      * @param herds shuffled exact-species herds
      * @param module Ranch action-selection module
+     * @param herdListModule per-herd Ranch configuration module
      * @return butcher state for severe overcrowding, or {@code null}
      */
     private IAIState selectSevereOvercapButchering(
         final List<Map.Entry<EntityType<?>, List<Animal>>> herds,
-        final RanchHerdingModule module)
+        final RanchHerdingModule module,
+        final RanchHerdListModule herdListModule)
     {
         if (!building.getSetting(BuildingRanch.BUTCHERING).getValue())
         {
@@ -374,7 +382,10 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
         final int severeLimit = building.getHerdCapacity() * SEVERE_OVERCAP_MULTIPLIER;
         for (final Map.Entry<EntityType<?>, List<Animal>> herd : herds)
         {
-            if (herd.getValue().size() <= severeLimit)
+            EntityType<?> type = herd.getKey();
+
+            if (type == null || herd.getValue().size() <= severeLimit
+                || !herdListModule.isButcheringEnabled(type))
             {
                 continue;
             }
@@ -524,6 +535,12 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
             return DECIDE;
         }
 
+        if (!building.getSetting(BuildingRanch.BUTCHERING).getValue())
+        {
+            clearButcherTarget();
+            return DECIDE;
+        }
+
         if (!equipTool(InteractionHand.MAIN_HAND, ModEquipmentTypes.axe.get()))
         {
             clearButcherTarget();
@@ -535,6 +552,16 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
                 && !animal.isBaby()
                 && !animal.isInLove()
                 && !RancherEncounterSafety.isButcheringUnsafe(worker, animal));
+
+        if (!eligible.isEmpty())
+        {
+            final RanchHerdListModule herdListModule = building.getModule(RanchHerdListModule.class);
+            if (!herdListModule.isButcheringEnabled(eligible.getFirst().getType()))
+            {
+                clearButcherTarget();
+                return DECIDE;
+            }
+        }
 
         if (butcherTarget == null)
         {
@@ -835,6 +862,75 @@ public class EntityAIWorkRancher extends AbstractEntityAIHerder<JobRancher, Buil
     private RanchHerdingModule ranchModule()
     {
         return building.getModule(RanchHerdingModule.class);
+    }
+
+    /**
+     * Equips breeding food only when it is already present in the Rancher's
+     * inventory, leaving replenishment to the Ranch-level food request.
+     * Other items, such as milking containers, retain the inherited request
+     * behavior.
+     *
+     * @param hand hand in which to equip the selected item
+     * @param itemStacks acceptable items to equip
+     * @return {@code true} when an acceptable item was equipped
+     */
+    @Override
+    public boolean equipItem(final InteractionHand hand, final List<ItemStorage> itemStacks)
+    {
+        if (!containsOnlyBreedingFood(itemStacks))
+        {
+            return super.equipItem(hand, itemStacks);
+        }
+
+        for (final ItemStorage itemStorage : itemStacks)
+        {
+            final int slot = getItemSlot(itemStorage.getItemStack().getItem());
+            if (slot >= 0)
+            {
+                CitizenItemUtils.setHeldItem(worker, hand, slot);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Tests whether every proposed item is an acceptable breeding food for the
+     * currently selected animal type.
+     *
+     * @param itemStacks proposed items to classify
+     * @return {@code true} when the list is nonempty and contains only current
+     *         breeding foods
+     */
+    private boolean containsOnlyBreedingFood(final List<ItemStorage> itemStacks)
+    {
+        if (current_module == null || itemStacks.isEmpty())
+        {
+            return false;
+        }
+
+        final List<ItemStorage> breedingItems = current_module.getBreedingItems();
+        for (final ItemStorage proposedItem : itemStacks)
+        {
+            boolean matchesBreedingItem = false;
+            for (final ItemStorage breedingItem : breedingItems)
+            {
+                if (ItemStackUtils.compareItemStacksIgnoreStackSize(
+                    proposedItem.getItemStack(), breedingItem.getItemStack()))
+                {
+                    matchesBreedingItem = true;
+                    break;
+                }
+            }
+
+            if (!matchesBreedingItem)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

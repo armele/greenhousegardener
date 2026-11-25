@@ -58,6 +58,7 @@ public final class ModTags
         public static final TagKey<EntityType<?>> RANCH_SHEARABLE = tag("ranch/shearable");
         public static final TagKey<EntityType<?>> RANCH_BUCKET_MILKABLE = tag("ranch/bucket_milkable");
         public static final TagKey<EntityType<?>> RANCH_BOWL_MILKABLE = tag("ranch/bowl_milkable");
+        public static final TagKey<EntityType<?>> RANCH_INDIRECT_DAMAGE = tag("ranch/indirect_damage");
 
         private ENTITY_TYPES()
         {

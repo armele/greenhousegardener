@@ -15,6 +15,7 @@ import java.util.List;
 
 import static com.deathfrog.greenhousegardener.core.colony.buildings.modules.RanchHerdListModule.BOWL_MILKABLE;
 import static com.deathfrog.greenhousegardener.core.colony.buildings.modules.RanchHerdListModule.BUCKET_MILKABLE;
+import static com.deathfrog.greenhousegardener.core.colony.buildings.modules.RanchHerdListModule.BUTCHERABLE;
 import static com.deathfrog.greenhousegardener.core.colony.buildings.modules.RanchHerdListModule.SHEARABLE;
 
 /**
@@ -44,6 +45,7 @@ public class RanchHerdListModuleView extends AbstractBuildingModuleView
                 buf.readResourceLocation(),
                 buf.readInt(),
                 buf.readInt(),
+                buf.readBoolean(),
                 buf.readBoolean(),
                 ItemStack.OPTIONAL_STREAM_CODEC.decode(buf)));
         }
@@ -108,15 +110,42 @@ public class RanchHerdListModuleView extends AbstractBuildingModuleView
     }
 
     /**
+     * Applies an optimistic client-side butchering preference update.
+     *
+     * @param entityType exact entity type being updated
+     * @param enabled whether butchering is enabled for that type
+     */
+    public void setButcheringEnabled(final ResourceLocation entityType, final boolean enabled)
+    {
+        for (int i = 0; i < herds.size(); i++)
+        {
+            final HerdView herd = herds.get(i);
+            if (herd.entityType().equals(entityType))
+            {
+                herds.set(i, new HerdView(
+                    herd.entityType(), herd.count(), herd.capabilities(), herd.supported(), enabled, herd.breedingFood()));
+                return;
+            }
+        }
+    }
+
+    /**
      * One exact entity type and its current count inside the Ranch boundaries.
      *
      * @param entityType registered entity-type identifier
      * @param count number of managed animals currently present
      * @param capabilities synchronized product-capability bitmask
      * @param supported whether this type occupies a supported first-seen slot
+     * @param butcheringEnabled whether this Ranch permits butchering this type
      * @param breedingFood preferred breeding food, or an empty stack
      */
-    public record HerdView(ResourceLocation entityType, int count, int capabilities, boolean supported, ItemStack breedingFood)
+    public record HerdView(
+        ResourceLocation entityType,
+        int count,
+        int capabilities,
+        boolean supported,
+        boolean butcheringEnabled,
+        ItemStack breedingFood)
     {
         /**
          * Tests whether the herd supports bowl-based milking.
@@ -146,6 +175,16 @@ public class RanchHerdListModuleView extends AbstractBuildingModuleView
         public boolean isShearable()
         {
             return (capabilities & SHEARABLE) != 0;
+        }
+
+        /**
+         * Tests whether the herd has the datapack butcherable capability.
+         *
+         * @return whether to display the per-herd butchering checkbox
+         */
+        public boolean isButcherable()
+        {
+            return (capabilities & BUTCHERABLE) != 0;
         }
     }
 }

@@ -8,17 +8,21 @@
     <list id="herds" size="170 162" pos="10 63"
         emptytext="$(com.greenhousegardener.core.gui.ranch_herds.empty)" emptycolor="black">
         <box size="100% 17" linewidth="1">
-            <text id="animal" size="79 12" pos="3 2" color="black"/>
-            <itemicon id="breedingFood" size="16 16" pos="82 0"
+            <text id="animal" size="62 12" pos="3 2" color="black"/>
+            <itemicon id="breedingFood" size="16 16" pos="65 0"
                 tooltip="$(com.greenhousegardener.core.gui.ranch_herds.breeding_food)"/>
-            <itemicon id="cannotBreed" size="16 16" pos="82 0"
+            <itemicon id="cannotBreed" size="16 16" pos="65 0"
                 tooltip="$(com.greenhousegardener.core.gui.ranch_herds.cannot_breed)"/>
-            <itemicon id="bowl" size="16 16" pos="99 0"
+            <itemicon id="bowl" size="16 16" pos="82 0"
                 tooltip="$(com.greenhousegardener.core.gui.ranch_herds.bowl_milkable)"/>
-            <itemicon id="bucket" size="16 16" pos="116 0"
+            <itemicon id="bucket" size="16 16" pos="99 0"
                 tooltip="$(com.greenhousegardener.core.gui.ranch_herds.bucket_milkable)"/>
-            <itemicon id="shears" size="16 16" pos="133 0"
+            <itemicon id="shears" size="16 16" pos="116 0"
                 tooltip="$(com.greenhousegardener.core.gui.ranch_herds.shearable)"/>
+            <checkbox id="butchering" size="14 14" pos="133 1"
+                source="minecolonies:textures/gui/builderhut/builder_button_very_small.png"
+                checkmark="minecolonies:textures/gui/builderhut/builder_button_mini_check.png"
+                tooltip="$(com.greenhousegardener.core.gui.ranch_herds.butchering)"/>
             <text id="count" size="12 12" pos="150 2" textalign="RIGHT" color="black"/>
         </box>
     </list>

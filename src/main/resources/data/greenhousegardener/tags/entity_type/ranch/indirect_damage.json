@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "naturalist:hedgehog", "required": false },
+    { "id": "wildernature:hedgehog", "required": false }
+  ]
+}

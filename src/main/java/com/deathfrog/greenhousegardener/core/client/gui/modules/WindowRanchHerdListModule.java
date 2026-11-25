@@ -3,8 +3,10 @@ package com.deathfrog.greenhousegardener.core.client.gui.modules;
 import com.deathfrog.greenhousegardener.GreenhouseGardenerMod;
 import com.deathfrog.greenhousegardener.api.colony.buildings.moduleviews.RanchHerdListModuleView;
 import com.deathfrog.greenhousegardener.api.colony.buildings.moduleviews.RanchHerdListModuleView.HerdView;
+import com.deathfrog.greenhousegardener.core.network.SetRanchHerdButcheringMessage;
 import com.ldtteam.blockui.Pane;
 import com.ldtteam.blockui.PaneBuilders;
+import com.ldtteam.blockui.controls.CheckBox;
 import com.ldtteam.blockui.controls.ItemIcon;
 import com.ldtteam.blockui.controls.Text;
 import com.ldtteam.blockui.views.ScrollingList;
@@ -117,8 +119,36 @@ public class WindowRanchHerdListModule extends AbstractModuleWindow<RanchHerdLis
                 updateCapabilityIcon(rowPane, "bowl", BOWL_ICON, herd.isBowlMilkable());
                 updateCapabilityIcon(rowPane, "bucket", BUCKET_ICON, herd.isBucketMilkable());
                 updateCapabilityIcon(rowPane, "shears", SHEARS_ICON, herd.isShearable());
+                updateButcheringCheckbox(rowPane, herd);
             }
         });
+    }
+
+    /**
+     * Configures the per-herd butchering checkbox and its server update handler.
+     *
+     * @param rowPane herd row containing the checkbox
+     * @param herd synchronized herd represented by the row
+     */
+    private void updateButcheringCheckbox(final Pane rowPane, final HerdView herd)
+    {
+        final CheckBox checkbox = rowPane.findPaneOfTypeByID("butchering", CheckBox.class);
+        if (!herd.isButcherable())
+        {
+            checkbox.hide();
+            return;
+        }
+
+        checkbox.setChecked(herd.butcheringEnabled());
+        checkbox.setHandler(button ->
+        {
+            final boolean enabled = checkbox.isChecked();
+            moduleView.setButcheringEnabled(herd.entityType(), enabled);
+            new SetRanchHerdButcheringMessage(
+                buildingView.getPosition(), herd.entityType(), enabled).sendToServer();
+            refresh();
+        });
+        checkbox.show();
     }
 
     /**
@@ -175,17 +205,18 @@ public class WindowRanchHerdListModule extends AbstractModuleWindow<RanchHerdLis
     }
 
     /**
-     * Builds a tooltip identifying the mod that registered an animal type.
+     * Builds a tooltip containing the registering mod and full localized animal name.
      *
      * @param herd herd row whose namespace is resolved
-     * @return mod display name followed by the full entity-type identifier
+     * @return mod display name followed by the localized animal name
      */
+    @SuppressWarnings("null")
     private Component modTooltip(final HerdView herd)
     {
         final String namespace = herd.entityType().getNamespace();
         final String modName = ModList.get().getModContainerById(namespace)
             .map(container -> container.getModInfo().getDisplayName())
             .orElse(namespace);
-        return Component.literal(modName + "\n" + herd.entityType());
+        return Component.literal(modName + "\n").append(animalName(herd));
     }
 }

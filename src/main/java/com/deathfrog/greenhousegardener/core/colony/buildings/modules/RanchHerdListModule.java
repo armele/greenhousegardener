@@ -39,15 +39,19 @@ import javax.annotation.Nonnull;
 public class RanchHerdListModule extends AbstractBuildingModule implements ITickingModule, IPersistentModule
 {
     private static final String TAG_HERD_ORDER = "herdOrder";
+    private static final String TAG_BUTCHERING_DISABLED_TYPES = "butcheringDisabledTypes";
     /** Capability flag for entity types that can be milked into bowls. */
     public static final int BOWL_MILKABLE = 1;
     /** Capability flag for entity types that can be milked into buckets. */
     public static final int BUCKET_MILKABLE = 1 << 1;
     /** Capability flag for entity types that can be sheared. */
     public static final int SHEARABLE = 1 << 2;
+    /** Capability flag for entity types that may be butchered. */
+    public static final int BUTCHERABLE = 1 << 3;
 
     private Map<ResourceLocation, HerdSnapshot> herds = Map.of();
     private List<ResourceLocation> herdOrder = List.of();
+    private Set<ResourceLocation> butcheringDisabledTypes = Set.of();
 
     /**
      * Rebuilds the managed-herd snapshot on the slower colony tick.
@@ -98,6 +102,12 @@ public class RanchHerdListModule extends AbstractBuildingModule implements ITick
         }
     }
 
+    /**
+     * Loads persisted herd ordering and per-type butchering exceptions.
+     *
+     * @param provider registry lookup provider supplied by the building save
+     * @param compound module data being loaded
+     */
     @Override
     public void deserializeNBT(@NotNull final HolderLookup.Provider provider, final CompoundTag compound)
     {
@@ -113,14 +123,41 @@ public class RanchHerdListModule extends AbstractBuildingModule implements ITick
             }
         }
         herdOrder = List.copyOf(loadedOrder);
+
+        final Set<ResourceLocation> loadedDisabledTypes = new HashSet<>();
+        final ListTag disabledEntries = compound.getList(TAG_BUTCHERING_DISABLED_TYPES, Tag.TAG_STRING);
+        for (int i = 0; i < disabledEntries.size(); i++)
+        {
+            final ResourceLocation id = ResourceLocation.tryParse(disabledEntries.getString(i) + "");
+            if (id != null)
+            {
+                loadedDisabledTypes.add(id);
+            }
+        }
+        butcheringDisabledTypes = Set.copyOf(loadedDisabledTypes);
     }
 
+    /**
+     * Saves herd ordering and per-type butchering exceptions.
+     *
+     * @param provider registry lookup provider supplied by the building save
+     * @param compound destination module data
+     */
     @Override
     public void serializeNBT(@NotNull final HolderLookup.Provider provider, final CompoundTag compound)
     {
         final ListTag entries = new ListTag();
         herdOrder.forEach(type -> entries.add(StringTag.valueOf(type.toString() + "")));
         compound.put(TAG_HERD_ORDER, entries);
+
+        final ListTag disabledEntries = new ListTag();
+        final List<ResourceLocation> sortedDisabledTypes = new ArrayList<>(butcheringDisabledTypes);
+        Collections.sort(sortedDisabledTypes);
+        for (final ResourceLocation type : sortedDisabledTypes)
+        {
+            disabledEntries.add(StringTag.valueOf(type.toString() + ""));
+        }
+        compound.put(TAG_BUTCHERING_DISABLED_TYPES, disabledEntries);
     }
 
     /**
@@ -189,8 +226,58 @@ public class RanchHerdListModule extends AbstractBuildingModule implements ITick
             buf.writeInt(herd.count());
             buf.writeInt(herd.capabilities());
             buf.writeBoolean(herdOrder.indexOf(type) < getSupportedTypeCapacity());
+            buf.writeBoolean(isButcheringEnabled(type));
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, herd.breedingFood());
         });
+    }
+
+    /**
+     * Tests whether this Ranch permits butchering the supplied exact entity type.
+     *
+     * <p>This preference is an additional restriction and does not grant the
+     * butcherable capability to an entity type that lacks the corresponding
+     * datapack tag.</p>
+     *
+     * @param type exact entity type to test
+     * @return {@code true} when the type has not been disabled for this Ranch
+     */
+    public boolean isButcheringEnabled(final @Nonnull EntityType<?> type)
+    {
+        return isButcheringEnabled(BuiltInRegistries.ENTITY_TYPE.getKey(type));
+    }
+
+    /**
+     * Tests whether this Ranch permits butchering the supplied entity type ID.
+     *
+     * @param type exact entity type identifier to test
+     * @return {@code true} when the type has not been disabled for this Ranch
+     */
+    public boolean isButcheringEnabled(final ResourceLocation type)
+    {
+        return !butcheringDisabledTypes.contains(type);
+    }
+
+    /**
+     * Updates this Ranch's persisted butchering preference for an exact entity type.
+     *
+     * @param type exact entity type identifier to update
+     * @param enabled whether the Rancher may butcher this type
+     */
+    public void setButcheringEnabled(final ResourceLocation type, final boolean enabled)
+    {
+        final Set<ResourceLocation> updated = new HashSet<>(butcheringDisabledTypes);
+        final boolean changed = enabled ? updated.remove(type) : updated.add(type);
+        if (!changed)
+        {
+            return;
+        }
+
+        butcheringDisabledTypes = Set.copyOf(updated);
+        markDirty();
+        if (building != null)
+        {
+            building.markDirty();
+        }
     }
 
     /**
@@ -229,6 +316,10 @@ public class RanchHerdListModule extends AbstractBuildingModule implements ITick
             && RanchShearability.supports(animal))
         {
             capabilities |= SHEARABLE;
+        }
+        if (type.is(ModTags.ENTITY_TYPES.RANCH_BUTCHERABLE))
+        {
+            capabilities |= BUTCHERABLE;
         }
         return capabilities;
     }

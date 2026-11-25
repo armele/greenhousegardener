@@ -1,12 +1,15 @@
 package com.deathfrog.greenhousegardener.core.event;
 
 import com.deathfrog.greenhousegardener.ModResearch;
+import com.deathfrog.greenhousegardener.core.ModTags;
 import com.deathfrog.greenhousegardener.core.colony.buildings.jobs.JobRancher;
 import com.deathfrog.greenhousegardener.core.colony.buildings.modules.BuildingModules;
 import com.deathfrog.greenhousegardener.core.entity.EntityAIWorkRancher;
+import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import com.minecolonies.api.util.StatsUtil;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Animal;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -18,6 +21,7 @@ public final class RancherDamageHandler
 {
     private static final String RANCH_ATTACKED_BY = "ranch_attacked_by";
 
+    private static final double INDIRECT_ATTACKER_SEARCH_RANGE = 0.25D;
     private static final double BASE_MITIGATION = 0.20D;
     private static final double MAX_MITIGATION = 0.80D;
     private static final double BASE_BUTCHERING_DAMAGE = 6.0D;
@@ -35,15 +39,19 @@ public final class RancherDamageHandler
      */
     public static void onIncomingDamage(final LivingIncomingDamageEvent event)
     {
-        final Animal attacker = getAnimalAttacker(event.getSource());
         if (!(event.getEntity() instanceof AbstractEntityCitizen citizen)
-            || !(citizen.getCitizenJobHandler().getColonyJob() instanceof JobRancher job)
-            || attacker == null)
+            || !(citizen.getCitizenJobHandler().getColonyJob() instanceof JobRancher job))
         {
             return;
         }
 
-        final var workBuilding = job.getCitizen().getWorkBuilding();
+        final Animal attacker = getAnimalAttacker(citizen, event.getSource());
+        if (attacker == null)
+        {
+            return;
+        }
+
+        final IBuilding workBuilding = job.getCitizen().getWorkBuilding();
         if (workBuilding == null)
         {
             return;
@@ -117,16 +125,49 @@ public final class RancherDamageHandler
     /**
      * Resolves the animal responsible for a damage event.
      *
+     * Entityless cactus damage is attributed to a nearby animal whose type is
+     * explicitly tagged as an indirect damage dealer. The narrowly gated
+     * spatial lookup covers contact damage without searching for ordinary
+     * damage events or other worker jobs.
+     *
+     * @param victim Rancher receiving the damage
      * @param source incoming damage source
      * @return direct or owning animal attacker, or {@code null}
      */
-    private static Animal getAnimalAttacker(final DamageSource source)
+    @SuppressWarnings("null")
+    private static Animal getAnimalAttacker(
+        final AbstractEntityCitizen victim,
+        final DamageSource source)
     {
         final Entity direct = source.getDirectEntity();
         if (direct instanceof Animal animal)
         {
             return animal;
         }
-        return source.getEntity() instanceof Animal animal ? animal : null;
+        if (source.getEntity() instanceof Animal animal)
+        {
+            return animal;
+        }
+        if (!source.is(DamageTypes.CACTUS))
+        {
+            return null;
+        }
+
+        Animal nearestAttacker = null;
+        double nearestDistance = Double.MAX_VALUE;
+        
+        for (final Animal animal : victim.level().getEntitiesOfClass(
+            Animal.class,
+            victim.getBoundingBox().inflate(INDIRECT_ATTACKER_SEARCH_RANGE),
+            candidate -> candidate.getType().is(ModTags.ENTITY_TYPES.RANCH_INDIRECT_DAMAGE)))
+        {
+            final double distance = victim.distanceToSqr(animal);
+            if (distance < nearestDistance)
+            {
+                nearestAttacker = animal;
+                nearestDistance = distance;
+            }
+        }
+        return nearestAttacker;
     }
 }

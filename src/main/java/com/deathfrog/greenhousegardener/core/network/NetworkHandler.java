@@ -15,6 +15,11 @@ public final class NetworkHandler
     {
     }
 
+    /**
+     * Registers all clientbound and serverbound mod payload handlers.
+     *
+     * @param event payload registration event
+     */
     @SuppressWarnings("null")
     public static void register(final RegisterPayloadHandlersEvent event)
     {
@@ -28,5 +33,6 @@ public final class NetworkHandler
         registrar.playToServer(SaveGreenhouseBiomeFieldsMessage.ID, SaveGreenhouseBiomeFieldsMessage.STREAM_CODEC, SaveGreenhouseBiomeFieldsMessage::onExecute);
         registrar.playToServer(SetGreenhouseBiomeFieldMessage.ID, SetGreenhouseBiomeFieldMessage.STREAM_CODEC, SetGreenhouseBiomeFieldMessage::onExecute);
         registrar.playToServer(SetGreenhouseClimateItemMessage.ID, SetGreenhouseClimateItemMessage.STREAM_CODEC, SetGreenhouseClimateItemMessage::onExecute);
+        registrar.playToServer(SetRanchHerdButcheringMessage.ID, SetRanchHerdButcheringMessage.STREAM_CODEC, SetRanchHerdButcheringMessage::onExecute);
     }
 }

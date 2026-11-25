@@ -51,9 +51,9 @@ public final class ModBuildingsInitializer
             ranchBuilder.setBuildingViewProducer(() -> RanchView::new);
             ranchBuilder.setRegistryName(ResourceLocation.fromNamespaceAndPath(GreenhouseGardenerMod.MODID, ModBuildings.RANCH_ID));
             ranchBuilder.addBuildingModuleProducer(BuildingModules.RANCHER_WORK);
-            ranchBuilder.addBuildingModuleProducer(BuildingModules.RANCH_SETTINGS);
             ranchBuilder.addBuildingModuleProducer(BuildingModules.RANCH_HERDING);
             ranchBuilder.addBuildingModuleProducer(BuildingModules.RANCH_HERD_LIST);
+            ranchBuilder.addBuildingModuleProducer(BuildingModules.RANCH_SETTINGS);
             ranchBuilder.addBuildingModuleProducer(com.minecolonies.core.colony.buildings.modules.BuildingModules.MIN_STOCK);
             ranchBuilder.addBuildingModuleProducer(com.minecolonies.core.colony.buildings.modules.BuildingModules.STATS_MODULE);
 

@@ -66,7 +66,7 @@ The Ranch is a MineColonies worker building for land animals that are not assign
 
 Herd capacity is calculated separately for every supported exact entity type at two animals per building level. The number of supported types is server-configurable from one through five (two by default), and Diverse Herds research adds one. Types claim support in first-seen order and relinquish it when every animal of that type leaves the Ranch. A fully upgraded Ranch using the defaults can therefore maintain ten animals of each of two types, or three types after research.
 
-When more managed animal types are present than the Ranch supports, the Rancher reports the overcrowding, suspends breeding, and continues non-breeding care and population control for supported herds. The Herds tab shows the animal and type limits and marks unsupported types in red. Breeding may temporarily take a supported herd one animal over capacity when butchering is enabled; the Rancher then prioritizes reducing it to capacity.
+When more managed animal types are present than the Ranch supports, the Rancher reports the overcrowding, suspends breeding, and continues non-breeding care and population control for supported herds. The Herds tab shows the animal and type limits, marks unsupported types in red, and provides a persistent per-Ranch butchering checkbox for each butcherable animal type. Breeding may temporarily take a supported herd one animal over capacity only when both Ranch-wide and per-type butchering are enabled; the Rancher then prioritizes reducing it to capacity.
 
 The Rancher discovers breeding foods from each live animal's own `Animal.isFood` behavior. This allows compatible modded animals to work without a Java integration or a hard dependency. Species that do not expose any breeding food can still be butchered or provide renewable products when their capability tags permit it.
 
@@ -189,6 +189,7 @@ The Greenhouse Gardener namespace defines:
 | `greenhousegardener:ranch/shearable` | Allows shearing when the entity implements NeoForge's `IShearable` interface. |
 | `greenhousegardener:ranch/bucket_milkable` | Allows a guarded fake-player interaction using an empty bucket. |
 | `greenhousegardener:ranch/bowl_milkable` | Allows a guarded fake-player interaction using an empty bowl. |
+| `greenhousegardener:ranch/indirect_damage` | Attributes nearby entityless cactus damage to these animal types for Rancher protection. |
 
 An entity must be in `ranch/animals`, must not be in `ranch/excluded`, and must be in the tag for a particular action. Capability tags do not designate animals by themselves.
 
