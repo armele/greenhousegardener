@@ -59,6 +59,11 @@ public final class ModItems
       () -> new ItemCrop(ModBlocks.broccoli.get(), new Item.Properties(), ModTags.coldBiomes));
 
     @SuppressWarnings("null")
+    public static final @Nonnull DeferredItem<ItemCrop> blackBeans = ITEMS.register(
+      "black_beans",
+      () -> new ItemCrop(ModBlocks.blackBean.get(), new Item.Properties(), ModTags.coldBiomes));
+
+    @SuppressWarnings("null")
     public static final @Nonnull DeferredItem<ItemCrop> mustardSeed = ITEMS.register(
       "mustard_seed",
       () -> new ItemCrop(ModBlocks.mustard.get(), new Item.Properties(), null));
@@ -89,6 +94,20 @@ public final class ModItems
     public static final @Nonnull DeferredItem<Item> bangersAndMash = registerFood("bangers_and_mash", 3);
     public static final @Nonnull DeferredItem<Item> barbecue = registerFood("barbecue", 2);
     public static final @Nonnull DeferredItem<Item> barbecuePlate = registerFood("barbecue_plate", 3);
+    public static final @Nonnull DeferredItem<Item> beanDip = registerBowlFood("bean_dip", 1);
+    public static final @Nonnull DeferredItem<Item> beanQuesadilla = registerFood("bean_quesadilla", 2);
+    public static final @Nonnull DeferredItem<Item> beanSoupAndCornbread = registerFood("bean_soup_and_cornbread", 3);
+    public static final @Nonnull DeferredItem<Item> blackBeanBurger = registerFood("black_bean_burger", 2);
+    public static final @Nonnull DeferredItem<Item> blackBeanSalsa = registerFood("black_bean_salsa", 2);
+    public static final @Nonnull DeferredItem<Item> blackBeanSoup = registerBowlFood("black_bean_soup", 1);
+    public static final @Nonnull DeferredItem<Item> burrito = registerFood("burrito", 3);
+    public static final @Nonnull DeferredItem<Item> chili = registerBowlFood("chili", 3);
+    public static final @Nonnull DeferredItem<Item> cornbread = registerFood("cornbread", 1);
+    public static final @Nonnull DeferredItem<Item> cornbreadBatter = registerIngredient("cornbread_batter");
+    public static final @Nonnull DeferredItem<Item> feijoada = registerFood("feijoada", 3);
+    public static final @Nonnull DeferredItem<Item> huevosRancheros = registerFood("huevos_rancheros", 2);
+    public static final @Nonnull DeferredItem<Item> refriedBeans = registerFood("refried_beans", 1);
+    public static final @Nonnull DeferredItem<Item> riceAndBeans = registerFood("rice_and_beans", 2);
     public static final @Nonnull DeferredItem<Item> biscuits = registerFood("biscuits", 1);
     public static final @Nonnull DeferredItem<Item> biscuitsAndGravy = registerFood("biscuits_and_gravy", 3);
     public static final @Nonnull DeferredItem<Item> blitva = registerFood("blitva", 1);

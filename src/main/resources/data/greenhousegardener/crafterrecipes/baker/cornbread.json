@@ -1,0 +1,14 @@
+{
+  "type": "recipe",
+  "crafter": "baker_smelting",
+  "inputs": [
+    {
+      "id": "greenhousegardener:cornbread_batter"
+    }
+  ],
+  "intermediate": "minecraft:furnace",
+  "result": {
+    "id": "greenhousegardener:cornbread"
+  },
+  "show-tooltip": true
+}

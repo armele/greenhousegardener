@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecolonies:cornmeal"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecolonies:butter"
+    }
+  ],
+  "result": {
+    "id": "greenhousegardener:cornbread_batter",
+    "count": 1
+  }
+}

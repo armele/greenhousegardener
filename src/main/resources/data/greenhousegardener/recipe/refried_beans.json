@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "greenhousegardener:black_beans"
+    },
+    {
+      "item": "greenhousegardener:corn_oil"
+    },
+    {
+      "item": "minecolonies:garlic"
+    }
+  ],
+  "result": {
+    "id": "greenhousegardener:refried_beans",
+    "count": 1
+  }
+}

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "greenhousegardener:refried_beans",
+    "greenhousegardener:rice_and_beans",
+    "greenhousegardener:cornbread",
     "#greenhousegardener:slaw",
     "greenhousegardener:blitva",
     "greenhousegardener:broccoli_cheese_casserole",

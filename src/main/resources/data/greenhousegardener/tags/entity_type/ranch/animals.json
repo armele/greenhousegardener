@@ -32,6 +32,7 @@
     { "id": "wildernature:minisheep", "required": false },
     { "id": "wildernature:turkey", "required": false },
     { "id": "wildernature:squirrel", "required": false },
+    { "id": "wildernature:scorpion", "required": false },
     { "id": "livingthings:elephant", "required": false },
     { "id": "livingthings:giraffe", "required": false },
     { "id": "livingthings:lion", "required": false },

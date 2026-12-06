@@ -57,6 +57,7 @@ New crops are:
 - Cucumbers (temperate biomes)
 - Spinach (all biomes)
 - Broccoli (cold biomes)
+- Black Beans (cold biomes)
 
 Dozens of new foods, ingredients, crafting recipes, and MineColonies Chef/Baker recipes are included. Use JEI to browse the complete set.
 
@@ -304,3 +305,50 @@ When no mapping exists, the selected planting item itself is counted. Greenhouse
 Minecraft version 1.21.1
 MineColonies (and its dependencies) version 1.1.1305+
 Neoforge 21.1.222+
+
+## Potential Future Food
+Beef and broccoli
+Beet and feta salad
+Beet hummus
+Berry jam on toast
+Berry pie
+Berry waffles
+Brownies
+Chana saag
+Chicken pot pie
+Edamame
+Fajitas
+Falafel
+Falafel wrap
+Fish chowder
+Fish tacos
+Fruit salad
+Garlic roasted broccoli
+Hot cocoa
+Melon juice
+Melon sorbet
+Mint choc-chip cookies
+Miso soup
+Paella
+Peas and carrots
+Pickled beets
+Pimento cheese sandwich
+Posole
+Pumpkin bread
+Pumpkin soup
+Rabbit and dumplings
+Rice pudding
+Roast lamb with mint sauce
+Roast rabbit with peas
+Roasted chickpeas
+Roasted pumpkin seeds
+Roasted squash
+Samosas
+Shakshuka
+Spinach dip
+Spinach lasagna
+Spinach omelette
+Squash mac and cheese
+Squash risotto
+Tabbouleh
+Tofu stir fry

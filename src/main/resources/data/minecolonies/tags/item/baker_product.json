@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "greenhousegardener:cornbread",
+    "greenhousegardener:cornbread_batter",
     "greenhousegardener:breadcrumbs",
     "greenhousegardener:biscuits",
     "greenhousegardener:pastie",

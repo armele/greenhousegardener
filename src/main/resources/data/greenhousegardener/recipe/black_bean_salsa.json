@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "greenhousegardener:black_beans"
+    },
+    {
+      "item": "minecolonies:corn"
+    },
+    {
+      "item": "minecolonies:tomato"
+    },
+    {
+      "item": "minecolonies:onion"
+    },
+    {
+      "item": "minecolonies:bell_pepper"
+    }
+  ],
+  "result": {
+    "id": "greenhousegardener:black_bean_salsa",
+    "count": 1
+  }
+}

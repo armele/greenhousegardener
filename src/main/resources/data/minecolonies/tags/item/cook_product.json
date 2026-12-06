@@ -1,6 +1,18 @@
 {
   "replace": false,
   "values": [
+    "greenhousegardener:bean_dip",
+    "greenhousegardener:bean_quesadilla",
+    "greenhousegardener:bean_soup_and_cornbread",
+    "greenhousegardener:black_bean_burger",
+    "greenhousegardener:black_bean_salsa",
+    "greenhousegardener:black_bean_soup",
+    "greenhousegardener:burrito",
+    "greenhousegardener:chili",
+    "greenhousegardener:feijoada",
+    "greenhousegardener:huevos_rancheros",
+    "greenhousegardener:refried_beans",
+    "greenhousegardener:rice_and_beans",
     "greenhousegardener:apple_cider_vinegar",
     "greenhousegardener:aussie_spread",
     "greenhousegardener:aussie_toast",

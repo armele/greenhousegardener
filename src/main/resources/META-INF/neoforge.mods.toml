@@ -91,7 +91,7 @@ Adds MineColonies Greenhouse and Ranch buildings for climate-controlled crops an
 [[dependencies.${mod_id}]]
     modId="minecolonies"
     type="required"
-    versionRange="[1.1.1305,)"
+    versionRange="[1.1.1411,)"
     ordering="AFTER"
     side="BOTH"
 

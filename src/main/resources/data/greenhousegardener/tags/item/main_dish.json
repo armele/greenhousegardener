@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    "greenhousegardener:black_bean_soup",
+    "greenhousegardener:bean_quesadilla",
+    "greenhousegardener:huevos_rancheros",
+    "greenhousegardener:black_bean_burger",
     "greenhousegardener:barbecue",
     "greenhousegardener:broccoli_cheddar_soup",
     "greenhousegardener:cacciatore",

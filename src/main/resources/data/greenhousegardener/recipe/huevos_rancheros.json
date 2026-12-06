@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecolonies:tortillas"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "greenhousegardener:refried_beans"
+    },
+    {
+      "item": "minecolonies:tomato"
+    },
+    {
+      "item": "minecolonies:nether_pepper"
+    }
+  ],
+  "result": {
+    "id": "greenhousegardener:huevos_rancheros",
+    "count": 1
+  }
+}

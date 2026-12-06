@@ -1,0 +1,33 @@
+{
+  "type": "recipe-template",
+  "tag": "greenhousegardener:meats",
+  "recipe": {
+    "crafter": "chef_crafting",
+    "inputs": [
+      {
+        "id": "minecolonies:tortillas"
+      },
+      {
+        "id": "greenhousegardener:black_beans"
+      },
+      {
+        "id": "minecolonies:cooked_rice"
+      },
+      {
+        "id": "[NS]:[PATH]"
+      },
+      {
+        "id": "minecolonies:cheddar_cheese"
+      },
+      {
+        "id": "minecolonies:bell_pepper"
+      }
+    ],
+    "intermediate": "minecraft:air",
+    "min-building-level": 3,
+    "result": {
+      "id": "greenhousegardener:burrito"
+    },
+    "show-tooltip": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "recipe",
+  "crafter": "chef_crafting",
+  "inputs": [
+    {
+      "id": "greenhousegardener:black_bean_soup"
+    },
+    {
+      "id": "greenhousegardener:cornbread"
+    }
+  ],
+  "intermediate": "minecraft:air",
+  "additional-output": [
+    {
+      "id": "minecraft:bowl"
+    }
+  ],
+  "min-building-level": 3,
+  "result": {
+    "id": "greenhousegardener:bean_soup_and_cornbread"
+  },
+  "show-tooltip": true
+}

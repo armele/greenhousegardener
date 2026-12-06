@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecolonies:tortillas"
+    },
+    {
+      "item": "greenhousegardener:refried_beans"
+    },
+    {
+      "item": "minecolonies:cheddar_cheese"
+    }
+  ],
+  "result": {
+    "id": "greenhousegardener:bean_quesadilla",
+    "count": 1
+  }
+}
